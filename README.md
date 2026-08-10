@@ -1,3 +1,4 @@
+
 # 🎓 Student Study Hub
 
 A comprehensive full-stack web application designed to help students organize their academic life efficiently. Manage subjects, take notes, track tasks, and monitor your study progress all in one place.
@@ -12,9 +13,9 @@ A comprehensive full-stack web application designed to help students organize th
 
 ## 🚀 Live Demo
 
-- **Frontend:** [https://student-study-hub.vercel.app](https://your-link-here)
-- **Backend API:** [https://student-study-hub-api.railway.app](https://your-api-link-here)
-- **GitHub Repo:** [https://github.com/muhammadjawad1122/student-study-hub](https://github.com/muhammadjawad1122/student-study-hub)
+- **Frontend:** Coming Soon
+- **Backend API:** Coming Soon
+- **GitHub Repo:** https://github.com/muhammadjawad1122/student-study-hub
 
 ---
 
@@ -23,84 +24,73 @@ A comprehensive full-stack web application designed to help students organize th
 ### 🔐 Authentication & Security
 - Secure user registration and login with JWT authentication
 - Protected routes ensuring data privacy
-- Password hashing for security
+- Password hashing using bcrypt
 
 ### 📊 Dashboard Analytics
-- Real-time statistics overview (Total Subjects, Notes, Pending/Completed Tasks)
-- Visual task progress bar with completion percentage
-- Quick navigation cards for managing resources
+- Real-time statistics overview
+- Visual task progress bar
+- Quick navigation cards
 - Recent activity tracking
 
 ### 📚 Subject Management
-- Create and organize study subjects (e.g., AI, DBMS, Programming)
-- Delete subjects when no longer needed
-- Subject-based note categorization
+- Create and delete subjects
+- Organize notes by subject
 
 ### 📝 Notes System
-- Create detailed study notes with titles and content
-- Organize notes by specific subjects
-- Edit and delete functionality
+- Add, edit, delete notes
 - Filter notes by subject
-- Timestamp tracking for recent notes
+- Timestamp tracking
 
 ### ✅ Task Manager
-- Create tasks with titles and due dates
-- Mark tasks as completed/pending
-- Filter tasks by status (All, Pending, Completed)
-- Sort tasks by date
-- Progress tracking with visual indicators
-- Overdue task detection
+- Create tasks with due dates
+- Mark tasks as completed
+- Filter (All / Pending / Completed)
+- Sort tasks
+- Progress tracking
 
-### 🎨 User Experience
-- Clean, modern UI with responsive design
-- Intuitive navigation with active state indicators
-- User profile display in navbar
-- Smooth transitions and hover effects
+### 🎨 UI/UX
+- Clean responsive design
+- Modern dashboard layout
+- Protected routes
+- Smooth navigation
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- **React 18** with Vite for fast development
-- **React Router DOM** for client-side routing
-- **Context API** for global state management (Auth)
-- **CSS3** with modern styling and responsive design
-- **Axios** for API communication
+- React 18 (Vite)
+- React Router DOM
+- Context API
+- Axios
 
 ### Backend
-- **Node.js** & **Express.js** for REST API
-- **MongoDB** with Mongoose ODM
-- **JWT** for authentication
-- **bcrypt** for password hashing
-- **CORS** enabled for cross-origin requests
-
-### Deployment
-- **Frontend:** Vercel
-- **Backend:** Railway/Render
-- **Database:** MongoDB Atlas
+- Node.js
+- Express.js
+- MongoDB + Mongoose
+- JWT Authentication
+- bcrypt
+- CORS
 
 ---
 
 ## 📸 Screenshots
 
-### Authentication
-![Login Page](./screenshots/login.png)
-![Register Page](./screenshots/register.png)
+### 🔐 Authentication
+![Login](./screenshots/login.png)
+![Register](./screenshots/register.png)
 
-### Dashboard & Analytics
+### 📊 Dashboard
 ![Dashboard](./screenshots/dashboard.png)
-*Real-time statistics and task progress tracking*
 
-### Core Features
-![Subjects Management](./screenshots/subjects.png)
-*Organize your study subjects*
+### 📚 Subjects
+![Subjects](./screenshots/subjects.png)
 
-![Notes System](./screenshots/notes.png)
-*Create and manage study notes by subject*
+### 📝 Notes
+![Notes](./screenshots/notes.png)
 
-![Tasks Tracker](./screenshots/tasks.png)
-*Track assignments with due dates and completion status*
+### ✅ Tasks
+![Tasks](./screenshots/tasks.png)
 
 ---
 
@@ -108,12 +98,106 @@ A comprehensive full-stack web application designed to help students organize th
 
 ### Prerequisites
 - Node.js (v18 or higher)
-- MongoDB Atlas account or local MongoDB
+- MongoDB Atlas or local MongoDB
 - Git
 
-### Installation
+---
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/muhammadjawad1122/student-study-hub.git
-   cd student-study-hub
+## Installation
+
+### 1️⃣ Clone the Repository
+
+```bash
+git clone https://github.com/muhammadjawad1122/student-study-hub.git
+cd student-study-hub
+```
+
+---
+
+### 2️⃣ Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Create a `.env` file inside the `backend` folder:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
+```
+
+Start the backend server:
+
+```bash
+npm run dev
+```
+
+---
+
+### 3️⃣ Frontend Setup
+
+```bash
+cd ../frontend
+npm install
+```
+
+Create `.env` inside the frontend folder:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+---
+
+## 🌍 Environment Variables
+
+### Backend
+
+| Variable | Description |
+|----------|-------------|
+| PORT | Server port (default: 5000) |
+| MONGODB_URI | MongoDB connection string |
+| JWT_SECRET | Secret key for JWT tokens |
+| CLIENT_URL | Frontend URL for CORS |
+
+### Frontend
+
+| Variable | Description |
+|----------|-------------|
+| VITE_API_URL | Backend API base URL |
+
+---
+
+## 🚀 Deployment
+
+- **Frontend:** Vercel
+- **Backend:** Railway / Render
+- **Database:** MongoDB Atlas
+
+---
+
+## 👨‍💻 Author
+
+**Muhammad Jawad**
+
+GitHub: https://github.com/muhammadjawad1122
+
+---
+
+## 📄 License
+
+This project is created for educational purposes.
+
+---
+
+<p align="center">⭐ If you like this project, consider giving it a star!</p>
