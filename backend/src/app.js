@@ -1,3 +1,4 @@
+// backend/src/app.js
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -10,11 +11,9 @@ import dashboardRouter from "./routes/dashboard.route.js";
 
 const app = express();
 
-// Helps Express work correctly behind Railway's proxy.
+// Needed on Railway (proxy) so secure cookies work correctly
 app.set("trust proxy", 1);
 
-// Returns allowed frontend URLs.
-// CLIENT_URL can later be changed in Railway to your Vercel URL.
 const getAllowedOrigins = () => {
   const localFrontend = "http://localhost:5173";
 
@@ -26,14 +25,10 @@ const getAllowedOrigins = () => {
   return [localFrontend, ...deployedFrontends];
 };
 
-// CORS configuration
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow tools such as browser address bar, Postman, and Railway health checks.
-      if (!origin) {
-        return callback(null, true);
-      }
+      if (!origin) return callback(null, true);
 
       const normalizedOrigin = origin.replace(/\/$/, "");
       const allowedOrigins = getAllowedOrigins();
@@ -46,11 +41,8 @@ app.use(
         new Error(`CORS policy does not allow access from: ${origin}`)
       );
     },
-
     credentials: true,
-
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-
     allowedHeaders: [
       "Origin",
       "X-Requested-With",
@@ -61,12 +53,11 @@ app.use(
   })
 );
 
-// Parse incoming JSON and form data
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Health route for Railway deployment testing
+// Health route
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -74,7 +65,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// API routes
+// Routes
 app.use("/api/v1/users", userRouter);
 app.use("/api/v1/subjects", subjectRouter);
 app.use("/api/v1/notes", noteRouter);
@@ -85,12 +76,9 @@ app.use("/api/v1/dashboard", dashboardRouter);
 app.use((err, req, res, next) => {
   console.error(err);
 
-  if (res.headersSent) {
-    return next(err);
-  }
+  if (res.headersSent) return next(err);
 
   const statusCode = err.statusCode || 500;
-
   return res.status(statusCode).json({
     success: false,
     message: err.message || "Server error",

@@ -1,3 +1,4 @@
+// backend/src/controllers/user.controller.js
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import { User } from "../models/user.model.js";
@@ -6,11 +7,21 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 /* TOKEN */
 const generateAccessToken = (user) => {
-  return jwt.sign(
-    { _id: user._id },
-    process.env.ACCESS_TOKEN_SECRET,
-    { expiresIn: "1d" }
-  );
+  return jwt.sign({ _id: user._id }, process.env.ACCESS_TOKEN_SECRET, {
+    expiresIn: "1d",
+  });
+};
+
+const getCookieOptions = () => {
+  const isProd = process.env.NODE_ENV === "production";
+
+  return {
+    httpOnly: true,
+    secure: isProd,                 // true on Railway (HTTPS)
+    sameSite: isProd ? "none" : "lax", // cross-site cookies need "none"
+    path: "/",
+    maxAge: 24 * 60 * 60 * 1000,    // 1 day
+  };
 };
 
 /* REGISTER */
@@ -21,10 +32,7 @@ export const registerUser = asyncHandler(async (req, res) => {
     throw new ApiError(400, "All fields required");
   }
 
-  const exists = await User.findOne({
-    $or: [{ email }, { username }],
-  });
-
+  const exists = await User.findOne({ $or: [{ email }, { username }] });
   if (exists) throw new ApiError(400, "User already exists");
 
   const hashed = await bcrypt.hash(password, 10);
@@ -36,12 +44,18 @@ export const registerUser = asyncHandler(async (req, res) => {
     password: hashed,
   });
 
-  res.status(201).json({ success: true, data: user });
+  // Don't return password hash
+  const safeUser = {
+    _id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    username: user.username,
+  };
+
+  res.status(201).json({ success: true, data: safeUser });
 });
 
-/* LOGIN */
 /* LOGIN (Email OR Username) */
-/* LOGIN (works with identifier OR username OR email) */
 export const loginUser = asyncHandler(async (req, res) => {
   const identifier = req.body.identifier || req.body.username || req.body.email;
   const { password } = req.body;
@@ -61,11 +75,7 @@ export const loginUser = asyncHandler(async (req, res) => {
 
   const token = generateAccessToken(user);
 
-  res.cookie("accessToken", token, {
-    httpOnly: true,
-    secure: false,
-    sameSite: "lax",
-  });
+  res.cookie("accessToken", token, getCookieOptions());
 
   res.json({
     success: true,
@@ -82,7 +92,11 @@ export const loginUser = asyncHandler(async (req, res) => {
 
 /* LOGOUT */
 export const logoutUser = asyncHandler(async (req, res) => {
-  res.clearCookie("accessToken");
+  res.clearCookie("accessToken", {
+    ...getCookieOptions(),
+    maxAge: 0,
+  });
+
   res.json({ success: true, message: "Logged out" });
 });
 
