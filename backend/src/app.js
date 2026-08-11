@@ -11,7 +11,7 @@ import dashboardRouter from "./routes/dashboard.route.js";
 
 const app = express();
 
-// Needed on Railway (proxy) so secure cookies work correctly
+// Required on Railway (proxy) so secure cookies work
 app.set("trust proxy", 1);
 
 const getAllowedOrigins = () => {
