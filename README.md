@@ -13,8 +13,8 @@ A comprehensive full-stack web application designed to help students organize th
 
 ## 🚀 Live Demo
 
-- **Frontend:** Coming Soon
-- **Backend API:** Coming Soon
+- **Frontend (Live App):** https://student-study-hub-six.vercel.app
+- **Backend API:** https://student-study-hub-production.up.railway.app
 - **GitHub Repo:** https://github.com/muhammadjawad1122/student-study-hub
 
 ---
